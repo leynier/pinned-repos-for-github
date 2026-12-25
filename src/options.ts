@@ -1,13 +1,7 @@
 import { getPins, savePins } from './storage/pins';
-import { mountPinList } from './ui/pin-list';
+import { byId, mountPinList } from './ui/pin-list';
 import { getSettings, setVisibleCount, settingsItem, watchSettings } from './storage/settings';
 import { buildExport, exportFileName, parseImport, planImport, type ImportMode } from './transfer';
-
-function byId<T extends HTMLElement>(doc: Document, id: string): T {
-  const element = doc.getElementById(id);
-  if (!element) throw new Error(`Missing #${id}`);
-  return element as T;
-}
 
 function plural(count: number, word: string, many = `${word}s`): string {
   return `${count} ${count === 1 ? word : many}`;

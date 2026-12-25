@@ -84,10 +84,6 @@ li:focus-within > div > .prg-row-button,
   outline-offset: 2px;
 }
 
-.prg-collapsed .prg-more-wrapper {
-  display: none;
-}
-
 .prg-empty {
   list-style: none;
 }

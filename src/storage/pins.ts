@@ -226,11 +226,6 @@ export async function removePin(ref: RepoRef): Promise<boolean> {
   });
 }
 
-export async function isPinned(ref: RepoRef): Promise<boolean> {
-  const key = repoKey(ref);
-  return (await readStored()).some((pin) => repoKey(pin) === key);
-}
-
 /** Pins or unpins and returns the resulting state, or the add failure reason. */
 export async function togglePin(
   ref: RepoRef,

@@ -1,7 +1,7 @@
 import { DRAWER_ID, OWN_ATTR, findDrawerTopRepos } from '../dom/anchors';
 import { formatRepo, repoKey } from '../storage/repo-ref';
 import type { Pin } from '../storage/pins';
-import { MISSING_TEXT, type SectionView } from './pinned-section';
+import { MISSING_TEXT, avatarUrl, type SectionView } from './pinned-section';
 
 const DIVIDER_ID = `${DRAWER_ID}-divider`;
 const HEADING_ID = `${DRAWER_ID}-heading`;
@@ -60,7 +60,7 @@ function buildItem(
   }
   const avatar = item.querySelector('img');
   if (avatar) {
-    avatar.src = `https://github.com/${encodeURIComponent(pin.owner)}.png?size=32`;
+    avatar.src = avatarUrl(pin.owner);
     avatar.alt = '';
   }
   if (missing) {

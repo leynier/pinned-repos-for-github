@@ -7,7 +7,6 @@ test('flags pinned repositories that no longer exist, in the background', async 
   context,
   page,
 }) => {
-  test.setTimeout(30_000);
   const options = await context.newPage();
   await options.goto(`chrome-extension://${extensionId}/options.html`);
   const file = test.info().outputPath('pins.json');
