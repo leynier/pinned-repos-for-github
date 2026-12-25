@@ -1,9 +1,9 @@
-import { MISSING_TEXT } from '../features/pinned-section';
+import { MISSING_TEXT, avatarUrl } from '../features/pinned-section';
 import { getMissingKeys, watchMissingKeys } from '../storage/health';
 import { MAX_PINS, getPins, removePin, watchPins, type Pin } from '../storage/pins';
 import { formatRepo, repoKey } from '../storage/repo-ref';
 
-function byId<T extends HTMLElement>(doc: Document, id: string): T {
+export function byId<T extends HTMLElement>(doc: Document, id: string): T {
   const element = doc.getElementById(id);
   if (!element) throw new Error(`Missing #${id}`);
   return element as T;
@@ -19,7 +19,7 @@ export function renderPinList(
   count.textContent = `${pins.length} / ${MAX_PINS}`;
   if (pins.length === 0) {
     const empty = doc.createElement('li');
-    empty.className = 'empty';
+    empty.className = 'muted';
     empty.textContent = 'No pins yet. Add one above, or use the 📌 button on GitHub.';
     list.replaceChildren(empty);
     return;
@@ -28,7 +28,7 @@ export function renderPinList(
     ...pins.map((pin) => {
       const item = doc.createElement('li');
       const avatar = doc.createElement('img');
-      avatar.src = `https://github.com/${encodeURIComponent(pin.owner)}.png?size=32`;
+      avatar.src = avatarUrl(pin.owner);
       avatar.alt = '';
       if (pin.ownerIsUser) avatar.className = 'user';
       const link = doc.createElement('a');

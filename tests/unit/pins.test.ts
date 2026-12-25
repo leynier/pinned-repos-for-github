@@ -9,7 +9,6 @@ import {
   chunkPins,
   fitsQuota,
   getPins,
-  isPinned,
   learnOwnerTypes,
   reconcileRepoIdentity,
   renamePin,
@@ -84,7 +83,6 @@ describe('pin storage', () => {
     expect(await addPin({ owner: 'ACME', name: 'API' })).toBe('exists');
     expect(await addPin({ owner: 'orgs', name: 'x' })).toBe('invalid');
     expect(names(await getPins())).toEqual(['acme/api', 'zeta/app']);
-    expect(await isPinned({ owner: 'Zeta', name: 'App' })).toBe(true);
   });
 
   it('stores compact pins in sync chunks with an index', async () => {

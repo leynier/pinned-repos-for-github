@@ -161,11 +161,6 @@ li button:hover {
   color: var(--danger);
 }
 
-.empty {
-  color: var(--muted);
-  font-size: 12px;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;

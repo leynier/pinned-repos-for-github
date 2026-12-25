@@ -2,19 +2,13 @@ import { browser } from 'wxt/browser';
 import { LIMIT_MESSAGE, addPin, type AddPinResult } from './storage/pins';
 import { formatRepo, parseRepoRef } from './storage/repo-ref';
 import { getSettings, setVisibleCount, watchSettings } from './storage/settings';
-import { mountPinList } from './ui/pin-list';
+import { byId, mountPinList } from './ui/pin-list';
 
 const MESSAGES: Record<Exclude<AddPinResult, 'added'>, string> = {
   exists: 'That repository is already pinned.',
   limit: LIMIT_MESSAGE,
   invalid: 'Enter a repository as owner/repo or paste its GitHub URL.',
 };
-
-function byId<T extends HTMLElement>(doc: Document, id: string): T {
-  const element = doc.getElementById(id);
-  if (!element) throw new Error(`Missing #${id}`);
-  return element as T;
-}
 
 function showMessage(doc: Document, text: string, kind: 'error' | 'info' = 'info'): void {
   const message = byId(doc, 'message');

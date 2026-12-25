@@ -2,8 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
 const desktopSection = (page: Page) => page.locator('#pinned-repos-ext');
-const pinnedNames = (page: Page, id = 'pinned-repos-ext') =>
-  page.locator(`#${id} li.prg-item a.markdown-title`);
+const pinnedNames = (page: Page) => page.locator('#pinned-repos-ext li.prg-item a.markdown-title');
 
 async function pinFromTopRepos(page: Page, repo: string) {
   const row = page

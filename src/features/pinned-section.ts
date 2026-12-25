@@ -42,7 +42,7 @@ function headingText(original: string): string {
   return /top/i.test(text) ? text.replace(/top/i, 'Pinned') : 'Pinned repositories';
 }
 
-function avatarUrl(owner: string): string {
+export function avatarUrl(owner: string): string {
   return `https://github.com/${encodeURIComponent(owner)}.png?size=32`;
 }
 
@@ -153,10 +153,6 @@ const sectionState = new WeakMap<HTMLElement, SectionState>();
 
 function filterInput(section: HTMLElement): HTMLInputElement | null {
   return section.querySelector<HTMLInputElement>('input.prg-filter');
-}
-
-function moreButton(section: HTMLElement): HTMLButtonElement | null {
-  return section.querySelector<HTMLButtonElement>('button.prg-more');
 }
 
 /** Reuses GitHub's search box markup, rewired to filter the pins instead of GitHub's list. */
@@ -319,7 +315,6 @@ export function renderSection(section: HTMLElement): void {
   list.replaceChildren(...items);
 
   const collapsed = view.collapsed === true;
-  section.classList.toggle('prg-collapsed', collapsed);
   const toggle = section.querySelector<HTMLButtonElement>('button.prg-collapse');
   if (toggle) {
     toggle.setAttribute('aria-expanded', String(!collapsed));
@@ -331,7 +326,7 @@ export function renderSection(section: HTMLElement): void {
   (list as HTMLElement).hidden = collapsed;
   const search = section.querySelector<HTMLElement>('.prg-search');
   if (search) search.hidden = collapsed || pins.length === 0;
-  const more = moreButton(section);
+  const more = section.querySelector<HTMLButtonElement>('button.prg-more');
   if (more) {
     more.hidden = collapsed || Boolean(query) || pins.length <= limit;
     more.textContent = expanded ? 'Show less' : 'Show more';

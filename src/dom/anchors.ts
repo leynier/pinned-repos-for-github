@@ -147,9 +147,8 @@ export function readOwnerTypes(items: readonly Element[]): Map<string, boolean> 
   const owners = new Map<string, boolean>();
   for (const item of items) {
     const ref = repoRefFromItem(item);
-    const avatar = item.querySelector('img.avatar');
-    if (ref && avatar)
-      owners.set(ref.owner.toLowerCase(), avatar.classList.contains('avatar-user'));
+    const isUser = ownerIsUserFromItem(item);
+    if (ref && isUser !== undefined) owners.set(ref.owner.toLowerCase(), isUser);
   }
   return owners;
 }
