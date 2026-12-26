@@ -10,7 +10,7 @@ pnpm compile         # type-check
 pnpm test            # Vitest unit tests (happy-dom + WXT fake browser)
 pnpm e2e             # production build + Playwright tests with the extension loaded
 pnpm lint:firefox    # Firefox build + web-ext lint
-pnpm format          # Prettier
+pnpm format          # Oxfmt
 pnpm build           # .output/chrome-mv3 (build:firefox → firefox-mv2, build:edge → edge-mv3)
 pnpm zip             # store packages (zip:firefox also writes the sources zip AMO needs)
 pnpm icons           # regenerate public/icon/*.png from scripts/generate-icons.mjs
