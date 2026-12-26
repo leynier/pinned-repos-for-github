@@ -23,7 +23,10 @@ export const MAX_CHECKS_PER_RUN = 20;
 export const DELAY_BETWEEN_CHECKS = 1_000;
 
 export type CheckResult =
-  { kind: 'ok' } | { kind: 'missing' } | { kind: 'renamed'; to: RepoRef } | { kind: 'unknown' };
+  | { kind: 'ok' }
+  | { kind: 'missing' }
+  | { kind: 'renamed'; to: RepoRef }
+  | { kind: 'unknown' };
 
 export type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 
